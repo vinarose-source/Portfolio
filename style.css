@@ -1,0 +1,160 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #fdf6f0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #4a5568;
+  overflow: hidden;
+}
+
+.book-container {
+  perspective: 1500px;
+}
+
+.book {
+  position: relative;
+  width: 320px;
+  height: 480px;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+/* Page Setup */
+.paper {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  /* Smooth easing transition for realistic page flip */
+  transition: transform 0.9s cubic-bezier(0.645, 0.045, 0.355, 1);
+  cursor: pointer;
+}
+
+/* Front & Back Sides */
+.front, .back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 4px 12px 12px 4px;
+  box-shadow: 0 10px 25px rgba(222, 182, 171, 0.25);
+  backface-visibility: hidden;
+  user-select: none;
+}
+
+.back {
+  transform: rotateY(180deg);
+  background: #fdfbf7;
+  border-right: 1px solid #f3e8e2;
+}
+
+/* Initial Z-Index Layering */
+#p1 { z-index: 3; }
+#p2 { z-index: 2; }
+#p3 { z-index: 1; }
+
+/* Flipped State */
+.paper.flipped {
+  transform: rotateY(-180deg);
+}
+
+/* Front Cover */
+.cover {
+  background: linear-gradient(135deg, #fbcfe8, #f43f5e);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border-left: 8px solid #fb7185;
+}
+
+.cover h1 {
+  font-size: 1.3rem;
+  color: #ffffff;
+  margin-bottom: 8px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.cover .subtitle {
+  font-size: 0.8rem;
+  color: #fff1f2;
+  margin-bottom: 24px;
+}
+
+.cover .hint {
+  font-size: 0.75rem;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid #ffffff;
+  border-radius: 12px;
+  color: #ffffff;
+}
+
+.cover-back {
+  background: linear-gradient(135deg, #a7f3d0, #fb7185);
+  color: #064e3b;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Typography & Content Layout */
+h2 {
+  font-size: 0.95rem;
+  color: #e11d48;
+  border-bottom: 2px solid #ffe4e6;
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+
+p, li {
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: #57534e;
+}
+
+ul {
+  padding-left: 14px;
+  margin-top: 4px;
+}
+
+.item {
+  margin-bottom: 10px;
+}
+
+.item strong {
+  color: #292524;
+  font-size: 0.78rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.tags span {
+  background: #fbcfe8;
+  color: #9f1239;
+  font-size: 0.65rem;
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+}
